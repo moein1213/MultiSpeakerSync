@@ -1,5 +1,14 @@
 ﻿$ErrorActionPreference = 'Stop'
 
+function Normalize-LongPath([string]$pathValue) {
+    if ([string]::IsNullOrWhiteSpace($pathValue)) { return '' }
+    $trimmed = $pathValue.Trim().TrimEnd('\', '/')
+    if (Test-Path -LiteralPath $trimmed) {
+        return [System.IO.Path]::GetFullPath((Get-Item -LiteralPath $trimmed -Force).FullName).TrimEnd('\', '/')
+    }
+    return [System.IO.Path]::GetFullPath($trimmed).TrimEnd('\', '/')
+}
+
 $root = Split-Path $PSScriptRoot -Parent
 $setupExe = Join-Path $root 'MultiSpeaker-Setup.exe'
 $mainExe = Join-Path $root 'MultiSpeaker.exe'
@@ -33,7 +42,9 @@ if ($unVi.FileVersion -ne '2.0.0.0') { throw "Uninstall.exe missing FileVersion 
 Write-Output "[PASS] All 4 expected files extracted and verified."
 
 $arp = Get-ItemProperty $regUninstall -ErrorAction Stop
-if ($arp.InstallLocation -ne $testInstallDir) { throw "ARP InstallLocation mismatch: $($arp.InstallLocation)" }
+$actualInstallPath = Normalize-LongPath $arp.InstallLocation
+$expectedInstallPath = Normalize-LongPath $testInstallDir
+if ($actualInstallPath -ine $expectedInstallPath) { throw "ARP InstallLocation mismatch: $($arp.InstallLocation) vs $testInstallDir" }
 if (-not (Test-Path (Join-Path $startMenuDir 'Multi-Speaker Sync.lnk'))) { throw "Missing Start Menu shortcut." }
 if (-not (Test-Path (Join-Path $startMenuDir 'Uninstall Multi-Speaker Sync.lnk'))) { throw "Missing Start Menu Uninstall shortcut." }
 Write-Output "[PASS] Registry ARP entry & Start Menu shortcuts verified."
@@ -52,14 +63,15 @@ Write-Output "[PASS] Upgrade-while-running cleanly stopped running instance via 
 
 Write-Output "=== Step 3: Windows Defender CLI Scan ==="
 $mpCmd = 'C:\Program Files\Windows Defender\MpCmdRun.exe'
-if (Test-Path $mpCmd) {
+$wdSvc = Get-Service -Name 'WinDefend' -ErrorAction SilentlyContinue
+if ((Test-Path $mpCmd) -and $wdSvc -and ($wdSvc.Status -eq 'Running')) {
     foreach ($scanTarget in @($installedMain, $setupExe, (Join-Path $testInstallDir 'Uninstall.exe'))) {
         & $mpCmd -Scan -ScanType 3 -File $scanTarget | Out-Null
         if ($LASTEXITCODE -ne 0) { throw "Defender scan flagged or failed on $scanTarget (exit=$LASTEXITCODE)" }
     }
     Write-Output "[PASS] Windows Defender MpCmdRun clean scan on MultiSpeaker.exe, MultiSpeaker-Setup.exe, and Uninstall.exe."
 } else {
-    Write-Output "[WARN] MpCmdRun.exe not present; skipped Defender scan."
+    Write-Output "[WARN] MpCmdRun.exe/WinDefend unavailable; skipped Defender scan."
 }
 
 Write-Output "=== Step 4: Clean Silent Uninstall + Verify Zero Leftovers ==="
