@@ -60,6 +60,9 @@ Supported flags: `/SILENT`, `/DIR="C:\Custom\Path"`, `/LANG=en|fa|ar|es|fr|de|tr
 - **9 Interface Languages (Default: English):** Switch live in **Settings** or inside **`MultiSpeaker-Setup.exe`**:
   `English` (default), `فارسی (Persian)`, `العربية (Arabic)`, `Español`, `Français`, `Deutsch`, `Türkçe`, `Русский`, `简体中文`. Full dynamic LTR/RTL layout switching is built in.
 
+> [!IMPORTANT]
+> **Always Calibrate Precisely on First Use (Best Zero-Delay Output):** Every Bluetooth headphone/speaker model and audio driver introduces a slightly different wireless latency (~120–220 ms). On your first setup with any speaker pair, open **Sync & Test -> Start 1 Hz Tick** and fine-tune with **`-5 / +5 ms`** on your wired/internal speaker card until both beats merge into one crisp sound with zero audible delay or echo. The app saves this exact value automatically per `(Reference -> Speaker)` pair.
+
 ---
 
 ## Screenshots

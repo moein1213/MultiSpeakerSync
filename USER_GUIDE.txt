@@ -19,10 +19,13 @@ Compatible with Windows 10 & Windows 11 (x64 / x86 / .NET Framework 4)
   align without echo. On exit, your previous Windows default device
   is automatically restored.
 
-- 1 Hz Metronome Calibration:
-  Open the "Sync & Test" tab and click "Start 1 Hz Tick". Use the
-  -5 / +5 ms buttons on your wired/laptop speaker card until the
-  ticks overlap cleanly with your Bluetooth speaker.
+- 1 Hz Metronome & First-Time Precision Calibration (Zero Delay):
+  Every Bluetooth speaker/headset and audio chip has a slightly different
+  wireless latency (~120-220 ms). Always calibrate accurately on first use
+  for the best echo-free, zero-delay output: open the "Sync & Test" tab,
+  click "Start 1 Hz Tick", and adjust the -5 / +5 ms buttons on your
+  wired/laptop speaker card until both ticks overlap into one crisp beat.
+  Your exact calibration is saved automatically per device pair.
 
 - Multi-Language Support (Default: English):
   Switch languages live anytime in Settings (or in MultiSpeaker-Setup.exe):

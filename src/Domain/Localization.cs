@@ -305,7 +305,7 @@ namespace MultiSpeakerSync.Domain
                     "1. Unified List: All speakers and headphones (internal, wired, Bluetooth, USB, HDMI) appear together in one list.\r\n" +
                     "2. Smart Anchor: To remove Bluetooth echo, the slowest output (Bluetooth) becomes Reference so faster wired/laptop speakers delay smoothly.\r\n" +
                     "3. Independent Volume & Mute: Adjusting or muting one speaker never silences the others.\r\n" +
-                    "4. Fine Tuning: Open \"Sync & Test\", start the 1 Hz Tick, and dial -5 / +5 ms until the ticks merge into one.",
+                    "4. First-Time Calibration (Best Output): Always calibrate precisely on first use via \"Sync & Test\" -> \"Start 1 Hz Tick\" with -5 / +5 ms until ticks overlap cleanly with zero delay (saved automatically).",
                 "rt_ready_init", "Ready",
                 "rt_off_init", "Off (disabled)",
                 "rt_disabled", "Off (disabled)",
@@ -527,7 +527,7 @@ namespace MultiSpeakerSync.Domain
                     "1. لیست یکپارچه: همه اسپیکرها و هدفون‌ها (داخلی، سیمی، بلوتوث، USB و HDMI) در یک لیست هستند و با یک کلیک وصل یا خاموش می‌شوند.\r\n" +
                     "2. مرجع هوشمند: برنامه برای حذف اکوی بلوتوث، آهسته‌ترین اسپیکر (بلوتوث) را مرجع قرار می‌دهد تا اسپیکر سیمی/لپتاپ با تاخیر دقیق همگام شود.\r\n" +
                     "3. ولوم و بی‌صدا (Mute): کنترل صدا برای هر اسپیکر مستقل است و بی‌صدا کردن یک اسپیکر باعث قطع بقیه نمی‌شود.\r\n" +
-                    "4. حذف اکو با تیک ۱ هرتز: در تب «همگام‌سازی و تست» دکمه «شروع تیک ۱ هرتز» را بزنید و با +5 و -5 میلی‌ثانیه تیک‌ها را دقیقاً روی هم بیندازید.",
+                    "4. کالیبراسیون دقیق بار اول (بهترین خروجی بدون تاخیر): در اولین استفاده حتماً در تب «همگام‌سازی و تست» با «تیک ۱ هرتز» و دکمه‌های +5/-5 میلی‌ثانیه تاخیر را دقیق تنظیم کنید تا هیچ دیلی و اکویی نماند (خودکار ذخیره می‌شود).",
                 "rt_ready_init", "آماده",
                 "rt_off_init", "غیرفعال توسط شما",
                 "rt_disabled", "خاموش توسط شما",
@@ -749,7 +749,7 @@ namespace MultiSpeakerSync.Domain
                     "1. قائمة موحدة: جميع السماعات وسماعات الرأس في قائمة واحدة.\r\n" +
                     "2. المرجع الذكي: يتم اختيار السماعة الأبطأ (البلوتوث) كمرجع ومزامنة السلكية معها.\r\n" +
                     "3. تحكم مستقل: مستوى الصوت والكتم مستقلان لكل سماعة.\r\n" +
-                    "4. ضبط دقيق: استخدم نبضة 1Hz وأزرار -5 / +5 لمطابقة الإيقاع.",
+                    "4. معايرة أول استخدام (أفضل أداء بلا تأخير): يجب دائماً الضبط الدقيق في المرة الأولى عبر نبضة 1Hz وأزرار -5 / +5 مللي ثانية حتى يختفي التأخير والصدى (يُحفظ تلقائياً).",
                 "rt_ready_init", "جاهز",
                 "rt_off_init", "معطل",
                 "rt_disabled", "معطل من قِبلك",
@@ -971,7 +971,7 @@ namespace MultiSpeakerSync.Domain
                     "1. Lista única: Todos sus altavoces y auriculares en un solo panel.\r\n" +
                     "2. Smart Anchor: Bluetooth actúa como referencia y los altavoces rápidos se sincronizan sin eco.\r\n" +
                     "3. Volumen independiente: Silenciar uno no detiene a los demás.\r\n" +
-                    "4. Ajuste fino: Use el pulso 1 Hz y -5 / +5 ms para alinear al milisegundo.",
+                    "4. Calibración inicial (sin retardo): Ajuste siempre con precisión en el primer uso usando el pulso 1 Hz y -5 / +5 ms hasta eliminar todo retardo o eco (se guarda automáticamente).",
                 "rt_ready_init", "Listo",
                 "rt_off_init", "Apagado",
                 "rt_disabled", "Apagado por usted",
@@ -1193,7 +1193,7 @@ namespace MultiSpeakerSync.Domain
                     "1. Liste unifiée : Tous vos appareils audio au même endroit.\r\n" +
                     "2. Smart Anchor : Le Bluetooth devient Référence et le filaire se cale dessus.\r\n" +
                     "3. Contrôle indépendant : Couper un appareil ne coupe pas les autres.\r\n" +
-                    "4. Calibration 1 Hz : Ajustez à ±5 ms jusqu'à superposition parfaite.",
+                    "4. Calibration initiale (zéro retard) : Réglez toujours avec précision dès la 1re utilisation via le Tic 1 Hz et ±5 ms pour un son sans délai ni écho (enregistré automatiquement).",
                 "rt_ready_init", "Prêt",
                 "rt_off_init", "Coupé",
                 "rt_disabled", "Désactivé",
@@ -1415,7 +1415,7 @@ namespace MultiSpeakerSync.Domain
                     "1. Einheitliche Liste: Alle Lautsprecher & Kopfhörer in einer Übersicht.\r\n" +
                     "2. Smart Anchor: Bluetooth dient als Referenz, Kabelgeräte werden präzise verzögert.\r\n" +
                     "3. Unabhängige Regler: Stummschalten blockiert keine anderen Geräte.\r\n" +
-                    "4. Feintuning: 1-Hz-Klick starten und per ±5 ms abgleichen.",
+                    "4. Erstkalibrierung (ohne Verzögerung): Bei der ersten Nutzung stets präzise mit dem 1-Hz-Klick und ±5 ms abgleichen, bis kein Echo/Delay hörbar ist (wird gespeichert).",
                 "rt_ready_init", "Bereit",
                 "rt_off_init", "Deaktiviert",
                 "rt_disabled", "Ausgeschaltet",
@@ -1637,7 +1637,7 @@ namespace MultiSpeakerSync.Domain
                     "1. Tek Liste: Tüm dahili, kablolu, USB, HDMI ve Bluetooth çıkışları tek listededir.\r\n" +
                     "2. Akıllı Referans: Bluetooth referans olur; kablolu çıkış hassas gecikme ile eşitlenir.\r\n" +
                     "3. Bağımsız Ses/Sessiz: Bir cihazı kısmak diğerlerini etkilemez.\r\n" +
-                    "4. İnce Ayar: 1 Hz Tik ile -5 / +5 ms düğmelerini kullanın.",
+                    "4. İlk Kullanım Kalibrasyonu (Gecikmesiz Çıkış): En iyi sonuç için ilk kullanımda 1 Hz Tik ve -5 / +5 ms ile gecikmeyi mutlaka hassas ayarlayın (otomatik kaydedilir).",
                 "rt_ready_init", "Hazır",
                 "rt_off_init", "Devre dışı",
                 "rt_disabled", "Kapalı",
@@ -1859,7 +1859,7 @@ namespace MultiSpeakerSync.Domain
                     "1. Единый список: Все динамики и наушники в одном окне.\r\n" +
                     "2. Smart Anchor: Bluetooth служит эталоном, проводной выход задерживается без эха.\r\n" +
                     "3. Независимый звук: Mute одного не отключает другие.\r\n" +
-                    "4. Калибровка: Используйте тест 1 Гц и кнопки ±5 мс.",
+                    "4. Первая точная калибровка (без задержки): При первом запуске обязательно точно настройте 1 Гц и ±5 мс для идеального звука без эха (сохраняется автоматически).",
                 "rt_ready_init", "Готов",
                 "rt_off_init", "Выключен",
                 "rt_disabled", "Отключено",
@@ -2081,7 +2081,7 @@ namespace MultiSpeakerSync.Domain
                     "1. 统一设备列表: 内置、有线、蓝牙、USB 与 HDMI 输出全部集中在一个列表中。\r\n" +
                     "2. 智能参考 (Smart Anchor): 自动以较慢的蓝牙设备为参考，有线/内置扬声器自动精准延迟。\r\n" +
                     "3. 独立音量与静音: 单击静音某个设备不会影响其他扬声器。\r\n" +
-                    "4. 精细校准: 打开「同步与校准」启动 1Hz 节拍，并用 ±5 ms 微调。",
+                    "4. 首次精准校准（零延迟最佳输出）：首次使用请务必通过「开启 1Hz 节拍」与 ±5 ms 精确校准至无延迟无回声（自动保存）。",
                 "rt_ready_init", "就绪",
                 "rt_off_init", "已关闭",
                 "rt_disabled", "已手动关闭",
