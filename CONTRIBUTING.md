@@ -17,9 +17,14 @@ All C# source files under `src/` and `tests/` target the built-in .NET Framework
 powershell -ExecutionPolicy Bypass -File .\scripts\build.ps1 -RunTests
 powershell -ExecutionPolicy Bypass -File .\tests\TestInstaller.ps1
 ```
-All 38 automated tests (`TestSuite.cs`) and all 6 installer + Defender verification checks (`TestInstaller.ps1`) must pass before opening a pull request.
+All 39 automated tests (`TestSuite.cs`) and all 6 installer + Defender verification checks (`TestInstaller.ps1`) must pass before opening a pull request.
 
 ## Adding a New UI Language
 1. Add a `LanguageOption` entry and matching translation dictionary inside `src\Domain\Localization.cs`.
 2. Ensure no single `&` character is used in menu, button, checkbox, or tab labels (WinForms parses single `&` as mnemonic prefix).
 3. Run `.\scripts\build.ps1 -RunTests` — `TestSuite.cs` automatically checks 100% key coverage and UI text-fit / contrast / overlap across every supported language.
+
+## Governance & Attribution
+- **Original Author & Maintainer:** Moein Eshaghian (`@moein1213`).
+- External contributions are welcome via **Fork -> Feature Branch -> Pull Request**. No external contributor can push directly to `main`; every change requires maintainer review and passing CI checks.
+- Pull requests must preserve existing copyright notices, `LICENSE` attribution, `src\AssemblyInfoShared.cs` author metadata, and the in-app author credit footer.

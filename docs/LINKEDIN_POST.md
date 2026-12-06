@@ -18,10 +18,10 @@ So I engineered **Multi-Speaker Sync v2.0** from scratch targeting built-in `.NE
 - **Phase-Continuous Resampling & Clock-Drift Lock:** Implemented a closed-loop PI padding controller (`BufferSyncController`) + boundary-bridging `ContinuousResampler` (`0.992–1.008x` micro-slewing) so hardware clock mismatch never causes pops, glitches, or creeping desync.
 - **Pure WASAPI COM Interop & Resilience:** Direct `IAudioClient` / `IAudioEndpointVolume` / `IPolicyConfig` bindings, Bluetooth HFP call-profile filtering (`BTHHFENUM`), per-target Circuit Breakers, and automatic recovery.
 - **Unified Interface & 9 Languages:** One unified output list (BT, Wired, Internal, USB, HDMI), 1 Hz live calibration metronome running over the actual capture/render path, and live LTR/RTL language switching (English default + Persian, Arabic, Spanish, French, German, Turkish, Russian, Chinese).
-- **Zero-Dependency Installer + Automated Verification:** Built a self-extracting SHA-256-verified installer (`MultiSpeaker-Setup.exe`) backed by 38 automated DSP/COM/UI layout checks + Windows Defender & silent upgrade/uninstall verification in CI.
+- **Zero-Dependency Installer + Automated Verification:** Built a self-extracting SHA-256-verified installer (`MultiSpeaker-Setup.exe`) backed by 39 automated DSP/COM/UI checks + Windows Defender & silent upgrade/uninstall verification in CI.
 
 Check out the full source code, architecture diagram, and single-file installer on GitHub:
-[LINK TO YOUR GITHUB REPOSITORY]
+https://github.com/moein1213/MultiSpeakerSync
 
 **Recommended Visuals to Attach (from `docs/images/`):**
 1. `docs/images/speaker_card_en.png` (Hero card showing Bluetooth Reference + 170ms Synced Wired Speaker)
@@ -43,9 +43,9 @@ Check out the full source code, architecture diagram, and single-file installer 
 ✅ **کنترل رانش ساعت (Clock Drift Lock):** کنترلر PI حلقه بسته به همراه Resampler پیوسته، تفاوت فرکانس کارت‌های صدا (مثلاً `48kHz` و `44.1kHz`) را بدون تیک و پرش صدا جبران می‌کند.
 ✅ **تست کالیبراسیون ۱ هرتز هم‌مسیر:** برای تنظیم دقیق تاخیر بدون اکو با دقت ۵ میلی‌ثانیه.
 ✅ **۹ زبان زنده با تغییر خودکار LTR/RTL:** پیش‌فرض انگلیسی، همراه با فارسی، عربی، اسپانیایی، فرانسوی، آلمانی، ترکی، روسی و چینی؛ هم در برنامه و هم در فایل نصاب.
-✅ **نصاب استاندارد و ایزوله برای هر ویندوز ۱۰ و ۱۱:** همراه با بررسی `SHA-256`، میانبرها، حذف تمیز و ۳۸ تست خودکار واحد، درایور و گرافیکی + تست نصاب و اسکن Windows Defender.
+✅ **نصاب استاندارد و ایزوله برای هر ویندوز ۱۰ و ۱۱:** همراه با بررسی `SHA-256`، میانبرها، حذف تمیز و ۳۹ تست خودکار واحد، درایور و گرافیکی + تست نصاب و اسکن Windows Defender.
 
 کد منبع کامل، مستندات معماری و فایل نصب از گیت‌هاب قابل دریافت است:
-[لینک مخزن گیت‌هاب شما]
+https://github.com/moein1213/MultiSpeakerSync
 
 #برنامه_نویسی #سی_شارپ #مهندسی_نرم_افزار #ویندوز #پردازش_صدا #CSharp #Windows #AudioDSP #OpenSource

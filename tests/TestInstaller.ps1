@@ -18,11 +18,11 @@ if (-not (Test-Path $mainExe)) { throw "MultiSpeaker.exe not found at $mainExe" 
 Write-Output "=== Step 0: Verify PE VersionInfo Metadata ==="
 foreach ($exe in @($mainExe, $setupExe)) {
     $vi = (Get-Item $exe).VersionInfo
-    if ($vi.FileVersion -ne '2.0.0.0' -or $vi.ProductName -ne 'Multi-Speaker Sync') {
-        throw "Invalid VersionInfo on $($exe): Ver=$($vi.FileVersion) Prod=$($vi.ProductName)"
+    if ($vi.FileVersion -ne '2.0.0.0' -or $vi.ProductName -ne 'Multi-Speaker Sync' -or $vi.CompanyName -ne 'Moein Eshaghian' -or ($vi.LegalCopyright -notmatch 'Moein Eshaghian')) {
+        throw "Invalid VersionInfo on $($exe): Ver=$($vi.FileVersion) Prod=$($vi.ProductName) Co=$($vi.CompanyName) Copy=$($vi.LegalCopyright)"
     }
 }
-Write-Output "[PASS] PE VersionInfo verified (2.0.0.0 / Multi-Speaker Sync)."
+Write-Output "[PASS] PE VersionInfo verified (2.0.0.0 / Multi-Speaker Sync / Moein Eshaghian)."
 
 $testInstallDir = Join-Path $env:TEMP ("MultiSpeakerInstallTest_" + [Guid]::NewGuid().ToString("N").Substring(0, 8))
 $startMenuDir = Join-Path ([Environment]::GetFolderPath('Programs')) 'Multi-Speaker Sync'
@@ -38,13 +38,14 @@ foreach ($f in $expectedFiles) {
     if (-not (Test-Path $fp)) { throw "Missing installed file: $fp" }
 }
 $unVi = (Get-Item (Join-Path $testInstallDir 'Uninstall.exe')).VersionInfo
-if ($unVi.FileVersion -ne '2.0.0.0') { throw "Uninstall.exe missing FileVersion 2.0.0.0" }
+if ($unVi.FileVersion -ne '2.0.0.0' -or $unVi.CompanyName -ne 'Moein Eshaghian') { throw "Uninstall.exe missing VersionInfo metadata: Ver=$($unVi.FileVersion) Co=$($unVi.CompanyName)" }
 Write-Output "[PASS] All 4 expected files extracted and verified."
 
 $arp = Get-ItemProperty $regUninstall -ErrorAction Stop
 $actualInstallPath = Normalize-LongPath $arp.InstallLocation
 $expectedInstallPath = Normalize-LongPath $testInstallDir
 if ($actualInstallPath -ine $expectedInstallPath) { throw "ARP InstallLocation mismatch: $($arp.InstallLocation) vs $testInstallDir" }
+if ($arp.Publisher -ne 'Moein Eshaghian') { throw "ARP Publisher mismatch: $($arp.Publisher)" }
 if (-not (Test-Path (Join-Path $startMenuDir 'Multi-Speaker Sync.lnk'))) { throw "Missing Start Menu shortcut." }
 if (-not (Test-Path (Join-Path $startMenuDir 'Uninstall Multi-Speaker Sync.lnk'))) { throw "Missing Start Menu Uninstall shortcut." }
 Write-Output "[PASS] Registry ARP entry & Start Menu shortcuts verified."

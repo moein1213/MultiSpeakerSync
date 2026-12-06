@@ -300,6 +300,7 @@ namespace MultiSpeakerSync.Domain
                 "set_autostart_off", "Windows auto-start disabled.",
                 "set_diag_copied", "Diagnostic report copied to clipboard.",
                 "set_diag_copy_err", "Clipboard copy failed; open logs folder above.",
+                "set_open_url_err", "Could not open browser automatically. Visit github.com/moein1213.",
                 "set_guide_text",
                     "Quick Guide & Echo-Free Sync:\r\n" +
                     "1. Unified List: All speakers and headphones (internal, wired, Bluetooth, USB, HDMI) appear together in one list.\r\n" +
@@ -522,6 +523,7 @@ namespace MultiSpeakerSync.Domain
                 "set_autostart_off", "اجرای خودکار با ویندوز غیرفعال شد.",
                 "set_diag_copied", "گزارش عیب‌یابی در حافظه (Clipboard) کپی شد.",
                 "set_diag_copy_err", "کپی گزارش با خطا مواجه شد؛ پوشه لاگ را باز کنید.",
+                "set_open_url_err", "مرورگر به‌صورت خودکار باز نشد؛ آدرس github.com/moein1213 را در مرورگر وارد کنید.",
                 "set_guide_text",
                     "راهنمای سریع استفاده و همگام‌سازی بدون اکو:\r\n" +
                     "1. لیست یکپارچه: همه اسپیکرها و هدفون‌ها (داخلی، سیمی، بلوتوث، USB و HDMI) در یک لیست هستند و با یک کلیک وصل یا خاموش می‌شوند.\r\n" +
@@ -744,6 +746,7 @@ namespace MultiSpeakerSync.Domain
                 "set_autostart_off", "تم إيقاف التشغيل التلقائي.",
                 "set_diag_copied", "تم نسخ تقرير التشخيص إلى الحافظة.",
                 "set_diag_copy_err", "فشل النسخ للحافظة؛ افتح مجلد السجلات أعلاه.",
+                "set_open_url_err", "تعذر فتح المتصفح تلقائياً؛ تفضل بزيارة github.com/moein1213.",
                 "set_guide_text",
                     "دليل الاستخدام السريع بدون صدى:\r\n" +
                     "1. قائمة موحدة: جميع السماعات وسماعات الرأس في قائمة واحدة.\r\n" +
@@ -966,6 +969,7 @@ namespace MultiSpeakerSync.Domain
                 "set_autostart_off", "Inicio automático desactivado.",
                 "set_diag_copied", "Informe copiado al portapapeles.",
                 "set_diag_copy_err", "Error al copiar; abra la carpeta arriba.",
+                "set_open_url_err", "No se pudo abrir el navegador. Visite github.com/moein1213.",
                 "set_guide_text",
                     "Guía rápida sin eco:\r\n" +
                     "1. Lista única: Todos sus altavoces y auriculares en un solo panel.\r\n" +
@@ -1188,6 +1192,7 @@ namespace MultiSpeakerSync.Domain
                 "set_autostart_off", "Démarrage auto désactivé.",
                 "set_diag_copied", "Diagnostic copié dans le presse-papiers.",
                 "set_diag_copy_err", "Échec de copie ; ouvrez le dossier.",
+                "set_open_url_err", "Impossible d'ouvrir le navigateur. Consultez github.com/moein1213.",
                 "set_guide_text",
                     "Guide rapide sans écho :\r\n" +
                     "1. Liste unifiée : Tous vos appareils audio au même endroit.\r\n" +
@@ -1410,6 +1415,7 @@ namespace MultiSpeakerSync.Domain
                 "set_autostart_off", "Autostart deaktiviert.",
                 "set_diag_copied", "Diagnose in Zwischenablage kopiert.",
                 "set_diag_copy_err", "Kopieren fehlgeschlagen; Ordner öffnen.",
+                "set_open_url_err", "Browser konnte nicht geöffnet werden. Besuchen Sie github.com/moein1213.",
                 "set_guide_text",
                     "Kurzanleitung:\r\n" +
                     "1. Einheitliche Liste: Alle Lautsprecher & Kopfhörer in einer Übersicht.\r\n" +
@@ -1632,6 +1638,7 @@ namespace MultiSpeakerSync.Domain
                 "set_autostart_off", "Otomatik başlatma kapatıldı.",
                 "set_diag_copied", "Teşhis raporu panoya kopyalandı.",
                 "set_diag_copy_err", "Kopyalama hatası; klasörü açın.",
+                "set_open_url_err", "Tarayıcı açılamadı; github.com/moein1213 adresini ziyaret edin.",
                 "set_guide_text",
                     "Hızlı Kullanım ve Yankısız Eşitleme:\r\n" +
                     "1. Tek Liste: Tüm dahili, kablolu, USB, HDMI ve Bluetooth çıkışları tek listededir.\r\n" +
@@ -1854,6 +1861,7 @@ namespace MultiSpeakerSync.Domain
                 "set_autostart_off", "Автозапуск выключен.",
                 "set_diag_copied", "Отчёт скопирован в буфер обмена.",
                 "set_diag_copy_err", "Ошибка копирования; откройте папку.",
+                "set_open_url_err", "Не удалось открыть браузер. Перейдите на github.com/moein1213.",
                 "set_guide_text",
                     "Краткое руководство:\r\n" +
                     "1. Единый список: Все динамики и наушники в одном окне.\r\n" +
@@ -2076,6 +2084,7 @@ namespace MultiSpeakerSync.Domain
                 "set_autostart_off", "已关闭开机自启。",
                 "set_diag_copied", "诊断报告已复制到剪贴板。",
                 "set_diag_copy_err", "复制失败，请打开日志文件夹查看。",
+                "set_open_url_err", "无法自动打开浏览器，请访问 github.com/moein1213。",
                 "set_guide_text",
                     "快速使用与无回声同步指南:\r\n" +
                     "1. 统一设备列表: 内置、有线、蓝牙、USB 与 HDMI 输出全部集中在一个列表中。\r\n" +

@@ -9,7 +9,7 @@
     <img alt="Platform" src="https://img.shields.io/badge/Windows-10%20%2F%2011-0F766E?style=flat-square" />
     <img alt="Runtime" src="https://img.shields.io/badge/.NET%20Framework-4.x%20(Zero%20Deps)-1E293B?style=flat-square" />
     <img alt="Languages" src="https://img.shields.io/badge/Languages-9%20(EN%20Default%20%2B%20RTL)-0369A1?style=flat-square" />
-    <img alt="Tests" src="https://img.shields.io/badge/Tests-38%20Unit%2FUI%20%2B%206%20Installer%20PASS-15803D?style=flat-square" />
+    <img alt="Tests" src="https://img.shields.io/badge/Tests-39%20Unit%2FUI%20%2B%206%20Installer%20PASS-15803D?style=flat-square" />
     <img alt="License" src="https://img.shields.io/badge/License-MIT-475569?style=flat-square" />
   </p>
 
@@ -129,7 +129,7 @@ MultiSpeakerSync/
 │   ├── Installer/              # Self-extracting Setup Wizard & clean Uninstaller
 │   └── UI/                     # MainForm, SpeakerCardControl, ThemeTokens
 ├── tests/
-│   ├── TestSuite.cs            # 38 unit, COM/WASAPI, DSP & 9-language UI checks
+│   ├── TestSuite.cs            # 39 unit, COM/WASAPI, DSP & 9-language UI checks
 │   └── TestInstaller.ps1       # 6-step installer, IPC upgrade & Defender scan
 ├── Start_MultiSpeaker.bat
 ├── Stop_MultiSpeaker.bat
@@ -147,7 +147,7 @@ MultiSpeakerSync/
 No Visual Studio or `.NET SDK` download is required — the project compiles directly using the `.NET Framework 4` C# compiler shipped with Windows 10/11:
 
 ```powershell
-# Build MultiSpeaker.exe, Uninstall.exe, MultiSpeaker-Setup.exe + run all 38 tests
+# Build MultiSpeaker.exe, Uninstall.exe, MultiSpeaker-Setup.exe + run all 39 tests
 powershell -ExecutionPolicy Bypass -File .\scripts\build.ps1 -RunTests
 
 # Verify silent install, IPC live upgrade, Windows Defender scan, clean purge uninstall
@@ -169,6 +169,14 @@ powershell -ExecutionPolicy Bypass -File .\tests\TestInstaller.ps1
 | `tr` | Türkçe | LTR | — |
 | `ru` | Русский | LTR | — |
 | `zh` | 简体中文 | LTR | — |
+
+---
+
+## Original Author & Creator
+
+**Moein Eshaghian** — Creator & Original Idea Author
+- GitHub: [@moein1213](https://github.com/moein1213)
+- LinkedIn: [Moein Eshaghian](https://www.linkedin.com/in/%D9%85%D8%B9%DB%8C%D9%86-%D8%A7%D8%B3%D8%AD%D8%A7%D9%82%DB%8C%D8%A7%D9%86-616b9b34a)
 
 ---
 

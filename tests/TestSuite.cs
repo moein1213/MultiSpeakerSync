@@ -995,6 +995,24 @@ namespace MultiSpeakerSync.Tests
                     }
                 }
 
+                Control[] foundFooter = form.Controls.Find("lnkAuthorFooter", true);
+                var authorLink = foundFooter != null && foundFooter.Length > 0 ? foundFooter[0] as LinkLabel : null;
+                bool authorUiOk = authorLink != null
+                    && authorLink.TabStop
+                    && authorLink.Text.Contains("Moein Eshaghian")
+                    && authorLink.LinkArea.Length > 0
+                    && MainForm.IsAllowedExternalUrl(MainForm.AuthorGithubUrl)
+                    && MainForm.IsAllowedExternalUrl("https://www.linkedin.com/in/moein")
+                    && !MainForm.IsAllowedExternalUrl("http://github.com/moein1213")
+                    && !MainForm.IsAllowedExternalUrl("file:///C:/Windows/win.ini")
+                    && !MainForm.IsAllowedExternalUrl("https://evil-github.com/moein1213")
+                    && !MainForm.IsAllowedExternalUrl("javascript:alert(1)")
+                    && !MainForm.IsAllowedExternalUrl("");
+
+                Check(authorUiOk,
+                    "MainForm Author Ownership Link & Safe HTTPS URL Allowlist",
+                    string.Format("url={0}, text={1}", MainForm.AuthorGithubUrl, authorLink != null ? authorLink.Text : "missing"));
+
                 form.RequestGracefulExit();
                 eng.Stop();
                 Application.DoEvents();
@@ -1098,6 +1116,16 @@ namespace MultiSpeakerSync.Tests
                     {
                         Console.WriteLine("  [UI CONTRAST] " + scope + ": " + cr.ToString("F2") + " on " + c.GetType().Name + " '" + c.Text + "'");
                         ok = false;
+                    }
+                    var linkLbl = c as LinkLabel;
+                    if (linkLbl != null)
+                    {
+                        double lcr = ThemeTokens.ComputeContrastRatio(linkLbl.LinkColor, effBg);
+                        if (lcr < 4.5)
+                        {
+                            Console.WriteLine("  [LINK CONTRAST] " + scope + ": " + lcr.ToString("F2") + " on LinkLabel '" + linkLbl.Text + "'");
+                            ok = false;
+                        }
                     }
                 }
 

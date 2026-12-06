@@ -14,6 +14,10 @@ namespace MultiSpeakerSync.UI
 {
     public sealed class MainForm : Form
     {
+        public const string AuthorGithubUrl = "https://github.com/moein1213";
+        private const string AuthorName = "Moein Eshaghian";
+        private const string AuthorCreditText = "Multi-Speaker Sync v2.0 \u2022 Created by " + AuthorName;
+
         private readonly AudioMirrorEngine _engine;
         private readonly Dictionary<string, SpeakerCardControl> _cardById = new Dictionary<string, SpeakerCardControl>(StringComparer.OrdinalIgnoreCase);
 
@@ -102,6 +106,8 @@ namespace MultiSpeakerSync.UI
         private Label _lblSettingsFeedback;
         private Label _lblSettingsPath;
         private TextBox _txtGuide;
+        private LinkLabel _lnkAuthor;
+        private ToolTip _toolTip;
 
         private bool _reallyClose = false;
         private bool _allowVisible;
@@ -191,6 +197,7 @@ namespace MultiSpeakerSync.UI
             }
             if (_trayIconActive != null) { _trayIconActive.Dispose(); _trayIconActive = null; }
             if (_trayIconPaused != null) { _trayIconPaused.Dispose(); _trayIconPaused = null; }
+            if (_toolTip != null) { _toolTip.Dispose(); _toolTip = null; }
             base.OnFormClosing(e);
         }
 
@@ -797,13 +804,14 @@ namespace MultiSpeakerSync.UI
             {
                 Dock = DockStyle.Fill,
                 ColumnCount = 1,
-                RowCount = 3,
+                RowCount = 4,
                 BackColor = ThemeTokens.CanvasBg
             };
             grid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
             grid.RowStyles.Add(new RowStyle(SizeType.Absolute, 166));
             grid.RowStyles.Add(new RowStyle(SizeType.Absolute, 84));
             grid.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+            grid.RowStyles.Add(new RowStyle(SizeType.Absolute, 26));
 
             var prefLayout = new TableLayoutPanel
             {
@@ -1011,12 +1019,42 @@ namespace MultiSpeakerSync.UI
                 BackColor = ThemeTokens.SurfaceBg,
                 ForeColor = ThemeTokens.TextPrimary,
                 BorderStyle = BorderStyle.FixedSingle,
-                Font = new Font("Tahoma", 8.6f)
+                Font = new Font("Tahoma", 8.6f),
+                Margin = new Padding(0, 0, 0, 4)
             };
+
+            int linkStart = AuthorCreditText.IndexOf(AuthorName, StringComparison.Ordinal);
+            _lnkAuthor = new LinkLabel
+            {
+                Name = "lnkAuthorFooter",
+                Dock = DockStyle.Fill,
+                Text = AuthorCreditText,
+                RightToLeft = RightToLeft.No,
+                AutoSize = false,
+                TextAlign = ContentAlignment.MiddleCenter,
+                Font = new Font("Segoe UI", 8.5f, FontStyle.Regular),
+                BackColor = ThemeTokens.CanvasBg,
+                ForeColor = ThemeTokens.TextSecondary,
+                LinkColor = ThemeTokens.AccentText,
+                VisitedLinkColor = ThemeTokens.AccentText,
+                ActiveLinkColor = ThemeTokens.TextPrimary,
+                DisabledLinkColor = ThemeTokens.TextMuted,
+                LinkBehavior = LinkBehavior.HoverUnderline,
+                LinkArea = linkStart >= 0 ? new LinkArea(linkStart, AuthorName.Length) : new LinkArea(0, AuthorCreditText.Length),
+                TabStop = true,
+                Margin = new Padding(0),
+                AccessibleName = AuthorCreditText + " (GitHub)",
+                AccessibleDescription = "Opens " + AuthorGithubUrl,
+                AccessibleRole = AccessibleRole.Link
+            };
+            _lnkAuthor.LinkClicked += (s, e) => OpenTrustedExternalUrl(AuthorGithubUrl);
+            if (_toolTip == null) _toolTip = new ToolTip { InitialDelay = 350, AutoPopDelay = 5000 };
+            _toolTip.SetToolTip(_lnkAuthor, AuthorGithubUrl);
 
             grid.Controls.Add(prefLayout, 0, 0);
             grid.Controls.Add(toolsGrid, 0, 1);
             grid.Controls.Add(_txtGuide, 0, 2);
+            grid.Controls.Add(_lnkAuthor, 0, 3);
             page.Controls.Add(grid);
         }
 
@@ -1595,6 +1633,38 @@ namespace MultiSpeakerSync.UI
                 _chkRestoreDefault.Checked = snap.RestoreDefaultOnExit;
             if (_chkSettingsMasterVolLink.Checked != snap.MasterVolumeLink)
                 _chkSettingsMasterVolLink.Checked = snap.MasterVolumeLink;
+        }
+
+        public static bool IsAllowedExternalUrl(string url)
+        {
+            Uri uri;
+            if (!Uri.TryCreate(url, UriKind.Absolute, out uri)) return false;
+            if (!string.Equals(uri.Scheme, Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase)) return false;
+
+            string host = (uri.Host ?? "").Trim().ToLowerInvariant();
+            return host == "github.com" || host == "www.github.com" || host == "linkedin.com" || host == "www.linkedin.com";
+        }
+
+        private void OpenTrustedExternalUrl(string url)
+        {
+            if (!IsAllowedExternalUrl(url))
+            {
+                AppLog.WriteError("Blocked untrusted external URL launch attempt.");
+                _showingDefaultPathFeedback = false;
+                SetSettingsFeedback(AppLocalization.T("set_open_url_err"), null);
+                return;
+            }
+
+            try
+            {
+                Process.Start(new ProcessStartInfo(new Uri(url).AbsoluteUri) { UseShellExecute = true });
+            }
+            catch (Exception ex)
+            {
+                AppLog.WriteError("Failed to open external URL (" + url + "): " + ex.Message);
+                _showingDefaultPathFeedback = false;
+                SetSettingsFeedback(AppLocalization.T("set_open_url_err"), null);
+            }
         }
 
         private void OpenWindowsSoundSettings()

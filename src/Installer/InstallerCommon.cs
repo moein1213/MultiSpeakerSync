@@ -13,7 +13,7 @@ namespace MultiSpeakerSync.Installer
         public const string AppTitle = "Multi-Speaker Sync";
         public const string AppDisplayName = "Multi-Speaker Sync";
         public const string AppVersion = "2.0.0";
-        public const string Publisher = "MultiSpeakerSync";
+        public const string Publisher = "Moein Eshaghian";
         public const string UninstallRegPath = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\MultiSpeakerSync";
         public const string RunRegPath = @"Software\Microsoft\Windows\CurrentVersion\Run";
         public const string RunValueName = "MultiSpeakerSync";

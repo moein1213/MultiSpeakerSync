@@ -18,7 +18,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Build binaries and run 38 automated unit, WASAPI & 9-language UI tests
+      - name: Build binaries and run 39 automated unit, WASAPI & 9-language UI tests
         shell: powershell
         run: |
           .\scripts\build.ps1 -RunTests

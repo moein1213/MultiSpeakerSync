@@ -798,6 +798,7 @@ namespace MultiSpeakerSync.Installer
                 k.SetValue("DisplayName", InstallerConstants.AppDisplayName);
                 k.SetValue("DisplayVersion", InstallerConstants.AppVersion);
                 k.SetValue("Publisher", InstallerConstants.Publisher);
+                k.SetValue("URLInfoAbout", "https://github.com/moein1213/MultiSpeakerSync");
                 k.SetValue("DisplayIcon", mainExe + ",0");
                 k.SetValue("InstallLocation", targetDir);
                 k.SetValue("UninstallString", "\"" + uninstallExe + "\"");
