@@ -702,8 +702,42 @@ namespace MultiSpeakerSync.Tests
             public int ReleaseBuffer(uint NumFramesWritten, uint dwFlags) { return 0; }
         }
 
+        private static bool HasActiveDefaultRenderDevice()
+        {
+            CoreAudioInterop.IMMDeviceEnumerator enumerator = null;
+            CoreAudioInterop.IMMDeviceCollection collection = null;
+            try
+            {
+                enumerator = (CoreAudioInterop.IMMDeviceEnumerator)(new CoreAudioInterop.MMDeviceEnumerator());
+                if (enumerator.EnumAudioEndpoints(0, CoreAudioInterop.DEVICE_STATE_ACTIVE, out collection) != 0 || collection == null)
+                    return false;
+
+                uint count;
+                if (collection.GetCount(out count) != 0 || count == 0)
+                    return false;
+
+                string defaultId = CoreAudioInterop.GetWindowsDefaultPlaybackId(enumerator, 1);
+                return !string.IsNullOrEmpty(defaultId);
+            }
+            catch
+            {
+                return false;
+            }
+            finally
+            {
+                CoreAudioInterop.SafeReleaseComObject(collection);
+                CoreAudioInterop.SafeReleaseComObject(enumerator);
+            }
+        }
+
         private static void TestLiveEngineLoopbackAndCalibration()
         {
+            if (!HasActiveDefaultRenderDevice())
+            {
+                Console.WriteLine("[SKIP] TestLiveEngineLoopbackAndCalibration (no active audio output device on CI runner)");
+                return;
+            }
+
             string tmpPath = Path.Combine(Path.GetTempPath(), "MultiSpeakerLiveTest_" + Guid.NewGuid().ToString("N") + ".json");
             var store = new SettingsStore(tmpPath);
             using (var eng = new AudioMirrorEngine(store))
@@ -781,21 +815,29 @@ namespace MultiSpeakerSync.Tests
                 bool singleCleared = !eng.IsMirrorSuppressedForCalibration;
 
                 // Individual card Mute / Unmute (verifies IAudioEndpointVolume COM vtable slots!)
-                bool origMute = snap.Devices[0].IsMuted;
-                eng.SetDeviceMute(snap.AnchorId, !origMute);
-                Thread.Sleep(120);
-                bool singleMuted = eng.GetSnapshot().Devices[0].IsMuted == !origMute;
-                eng.SetDeviceMute(snap.AnchorId, origMute);
-                Thread.Sleep(120);
-                bool singleRestored = eng.GetSnapshot().Devices[0].IsMuted == origMute;
+                AudioDeviceInfo anchorBefore = null;
+                for (int di = 0; di < snap.Devices.Count; di++)
+                {
+                    if (string.Equals(snap.Devices[di].Id, snap.AnchorId, StringComparison.OrdinalIgnoreCase))
+                    {
+                        anchorBefore = snap.Devices[di];
+                        break;
+                    }
+                }
+                if (anchorBefore == null) anchorBefore = snap.Devices[0];
+                string targetMuteId = anchorBefore.Id;
+                bool origMute = anchorBefore.IsMuted;
+
+                eng.SetDeviceMute(targetMuteId, !origMute);
+                bool singleMuted = WaitForDeviceMute(eng, targetMuteId, !origMute, 1200);
+                eng.SetDeviceMute(targetMuteId, origMute);
+                bool singleRestored = WaitForDeviceMute(eng, targetMuteId, origMute, 1200);
 
                 // All-disabled safety: disabling all mutes active endpoint and enabling restores unmute.
                 eng.SetAllDevicesEnabled(false);
-                Thread.Sleep(220);
-                bool mutedAll = eng.GetSnapshot().Devices[0].IsMuted;
+                bool mutedAll = WaitForDeviceMute(eng, targetMuteId, true, 2000);
                 eng.SetAllDevicesEnabled(true);
-                Thread.Sleep(220);
-                bool unmutedAll = eng.GetSnapshot().Devices[0].IsMuted == origMute;
+                bool unmutedAll = WaitForDeviceMute(eng, targetMuteId, origMute, 2000);
 
                 eng.Stop();
                 Check(hasDevices && sawReceiving && calStarted && parityNotSuppressed && calStopped &&
@@ -805,6 +847,27 @@ namespace MultiSpeakerSync.Tests
                         snap.Devices.Count, sawReceiving, parityNotSuppressed, singleSuppressed, singleCleared, singleMuted, singleRestored, mutedAll, unmutedAll));
             }
             try { File.Delete(tmpPath); } catch { }
+        }
+
+        private static bool WaitForDeviceMute(AudioMirrorEngine eng, string deviceId, bool expectedMuted, int timeoutMs)
+        {
+            int waited = 0;
+            while (waited <= timeoutMs)
+            {
+                DiagnosticSnapshot s = eng.GetSnapshot();
+                for (int i = 0; i < s.Devices.Count; i++)
+                {
+                    if (string.Equals(s.Devices[i].Id, deviceId, StringComparison.OrdinalIgnoreCase))
+                    {
+                        if (s.Devices[i].IsMuted == expectedMuted)
+                            return true;
+                        break;
+                    }
+                }
+                Thread.Sleep(40);
+                waited += 40;
+            }
+            return false;
         }
 
         private static void TestUiGeometryContrastAndScreenshots()
