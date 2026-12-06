@@ -1,0 +1,48 @@
+====================================================================
+Multi-Speaker Sync v2.0 - Quick User Guide & Troubleshooting
+Compatible with Windows 10 & Windows 11 (x64 / x86 / .NET Framework 4)
+====================================================================
+
+1. Key Features:
+--------------------------------------------------------------------
+- Unified Output List:
+  Every connected playback device (laptop internal speakers, wired
+  3.5mm headphones, Bluetooth A2DP headphones/speakers, USB audio,
+  and HDMI displays) appears in one unified list. Toggle playback,
+  volume, mute, and per-speaker delay independently for each device.
+
+- Smart Anchor & Echo Cancellation:
+  Bluetooth audio inherently adds ~120-220 ms of wireless latency.
+  Smart Anchor sets your Bluetooth speaker as the Windows Default
+  playback reference (Anchor) and delays wired/internal speakers
+  accurately (170 ms default, adjustable 0-500 ms) so all outputs
+  align without echo. On exit, your previous Windows default device
+  is automatically restored.
+
+- 1 Hz Metronome Calibration:
+  Open the "Sync & Test" tab and click "Start 1 Hz Tick". Use the
+  -5 / +5 ms buttons on your wired/laptop speaker card until the
+  ticks overlap cleanly with your Bluetooth speaker.
+
+- Multi-Language Support (Default: English):
+  Switch languages live anytime in Settings (or in MultiSpeaker-Setup.exe):
+  English, Persian, Arabic, Spanish, French, German, Turkish,
+  Russian, and Chinese (Simplified).
+
+2. Installing on Another Windows Laptop / Flash Drive Transfer:
+--------------------------------------------------------------------
+- Copy the single file "MultiSpeaker-Setup.exe" onto a USB flash
+  drive and run it on the target Windows 10/11 PC.
+- No Python, drivers, admin privileges, or external runtimes needed.
+- Uninstall cleanly anytime from Windows Installed Apps / Programs
+  and Features or the Start Menu shortcut.
+
+3. Troubleshooting:
+--------------------------------------------------------------------
+- Exclusive Mode Error: If another app/game locks a speaker exclusively,
+  disable "Allow applications to take exclusive control" in Windows
+  Sound properties or close the locking app; other speakers stay live.
+- Browser Stuck on Old Output: Enable "Auto-follow playing apps" or
+  click the top alert banner button to pull playback automatically.
+- HDA / Stereo Mix Feedback: Automatically checked and disabled on launch.
+====================================================================

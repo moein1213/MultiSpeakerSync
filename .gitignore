@@ -1,0 +1,21 @@
+# Temporary build & test artifacts
+build_tmp/
+*.tmp
+*.bak
+*.log
+*.pdb
+*.user
+*.suo
+.vs/
+bin/
+obj/
+
+# Compiled standalone binaries (distributed via GitHub Releases / CI artifacts)
+MultiSpeaker.exe
+MultiSpeaker-Setup.exe
+MultiSpeaker.exe.config
+
+# OS metadata
+Thumbs.db
+Desktop.ini
+.DS_Store
