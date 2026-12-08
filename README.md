@@ -24,6 +24,26 @@
 
 ---
 
+<div dir="rtl">
+
+<h2>خلاصه پروژه (Persian Overview)</h2>
+
+<p>
+  <strong><bdi dir="ltr">Multi-Speaker Sync</bdi></strong> یک نرم‌افزار سبک و متن‌باز برای <bdi dir="ltr">Windows 10 / 11</bdi> است که امکان <strong>پخش هم‌زمان صدای سیستم روی چند اسپیکر و هدفون مختلف</strong> (بلوتوث، سیمی، لپ‌تاپ، <bdi dir="ltr">USB</bdi> و <bdi dir="ltr">HDMI</bdi>) را <strong>بدون اکو و ناهماهنگی</strong> فراهم می‌کند.
+</p>
+
+<ul>
+  <li><strong>حذف کامل اکوی بلوتوث:</strong> انتخاب هوشمند مرجع (<bdi dir="ltr">Smart Anchor</bdi>)، جبران تأخیر تا ۵۰۰ میلی‌ثانیه و کالیبراسیون <bdi dir="ltr">1 Hz</bdi>.</li>
+  <li><strong>کنترل مستقل و پخش پایدار:</strong> ولوم و <bdi dir="ltr">Mute</bdi> جداگانه برای هر اسپیکر و جبران خودکار اختلاف ساعت کارت‌های صدا (<bdi dir="ltr">Clock Drift</bdi>).</li>
+  <li><strong>سبک، بدون پیش‌نیاز و قابل حمل با فلش:</strong> نصاب تکی (<bdi dir="ltr">~370 KB</bdi>) روی <bdi dir="ltr">.NET Framework 4</bdi> داخلی ویندوز با ۹ زبان زنده (پیش‌فرض انگلیسی).</li>
+</ul>
+
+<p><em>جزئیات فنی، لینک دانلود، نمودار معماری <bdi dir="ltr">DSP</bdi> و راهنمای کامل در ادامه به زبان انگلیسی آمده است.</em></p>
+
+</div>
+
+---
+
 ## Why Multi-Speaker Sync?
 
 Windows does not natively play system audio to multiple speakers at the same time — and naive audio splitters fail as soon as Bluetooth enters the mix because Bluetooth A2DP adds **~120–220 ms** of wireless codec and transport latency while laptop or wired 3.5mm speakers play immediately, producing severe double-audio echo.
